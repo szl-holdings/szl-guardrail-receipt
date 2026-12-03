@@ -20,5 +20,5 @@ jobs:
       contents: read
       security-events: write
       id-token: write
-    uses: szl-holdings/.github/.github/workflows/reusable-scorecard.yml@a9c3fac9d4c497f4ff344833abca7cc3aea15d3f
+    uses: szl-holdings/.github/.github/workflows/reusable-scorecard.yml@23c398d63ed9bddc53e15c89a0ccbdf6553f138a
     secrets: inherit
