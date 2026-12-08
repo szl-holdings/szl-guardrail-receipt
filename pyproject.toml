@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "szl-guardrail-receipt"
-version = "0.1.3"
+version = "0.1.4"
 description = "Thin, dependency-light adapter that wraps any LLM guardrail verdict (Llama-Guard / NeMo-Guardrails / guardrails-ai / your own callable) and emits a signed, hash-chained DSSE decision receipt aligned with SZL's governed-receipt-spec. UNSIGNED-honest fallback; never fabricates a signature, an energy joule, or a Λ 'proven'."
 readme = "README.md"
 license = { text = "Apache-2.0" }
@@ -41,6 +41,7 @@ dev = ["pytest>=8", "cryptography>=42"]
 [project.urls]
 Homepage = "https://a-11-oy.com"
 Repository = "https://github.com/szl-holdings/szl-guardrail-receipt"
+"Hugging Face" = "https://huggingface.co/SZLHOLDINGS"
 Spec = "https://github.com/szl-holdings/governed-receipt-spec"
 Issues = "https://github.com/szl-holdings/szl-guardrail-receipt/issues"
 Changelog = "https://github.com/szl-holdings/szl-guardrail-receipt/releases"
