@@ -23,7 +23,7 @@ jobs:
       - name: Run Gitleaks (pinned image)
         run: |
           docker pull ghcr.io/gitleaks/gitleaks:v8.21.2
-          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.21.2 detect --source /repo --redact --exit-code 1 --report-format json --report-path /repo/gitleaks-report.json
+          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.21.2 detect --source /repo --config /repo/.gitleaks.toml --redact --exit-code 1 --report-format json --report-path /repo/gitleaks-report.json
       - name: Upload Gitleaks report
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
