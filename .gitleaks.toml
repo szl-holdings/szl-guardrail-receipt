@@ -1,0 +1,22 @@
+# Gitleaks baseline for szl-holdings/szl-guardrail-receipt - CTO lap 2026-12-11 (production rail).
+# HONEST SCOPE: ALL default rules are ACTIVE ([extend] useDefault =
+# true; A/B verified on planted secrets). The only suppressed matches
+# are estate brand-kit design-token digest lines: content hashes and
+# canonical token-source IDs, never credentials (receipted in
+# szl-router CI run 48643831580, job 149500356149). Any other
+# finding anywhere FAILS CI. Future allowlists land in the singular
+# [allowlist] table below and are honored ([[allowlists]] parses to
+# nothing in gitleaks v8.21.2).
+
+title = "SZL szl-guardrail-receipt gitleaks baseline (default rules active; brand-kit digest false positives only)"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Estate brand-kit design-token digest lines only (content hashes / canonical token-source IDs, never credentials); any other finding fails CI"
+regexTarget = "match"
+regexes = [
+  '''canonical_token_source"\s*:\s*"[0-9a-f]{40}"''',
+  '''szl-tokens\.css"\s*:\s*"[0-9a-f]{64}"''',
+]
