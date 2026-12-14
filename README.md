@@ -1,6 +1,18 @@
 [![PyPI](https://img.shields.io/pypi/v/szl-guardrail-receipt)](https://pypi.org/project/szl-guardrail-receipt/) [![Python](https://img.shields.io/pypi/pyversions/szl-guardrail-receipt)](https://pypi.org/project/szl-guardrail-receipt/) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/szl-holdings/szl-guardrail-receipt/badge)](https://scorecard.dev/viewer/?uri=github.com/szl-holdings/szl-guardrail-receipt) [![CI](https://github.com/szl-holdings/szl-guardrail-receipt/actions/workflows/ci.yml/badge.svg)](https://github.com/szl-holdings/szl-guardrail-receipt/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
+## Scope and data boundary
+
+The repository emits receipts for guardrail allow/deny decisions, including a hash of the screened input. The excerpt does not state a clinical or data boundary. Whether the repository is non-clinical, whether it accepts patient data or PHI, and whether it is synthetic-only are UNKNOWN.
+
 ## Quickstart
+
+## What this is NOT
+
+- A receipt does not prove that the guardrail is correct.
+- A receipt is not zero-knowledge and is not a proof of computation.
+- The package does not bundle any guardrail's weights; the caller supplies the verdict.
+- Demo receipts are UNSIGNED unless `cryptography` and a key are present.
+- Verification without `--pubkey` is structural-only.
 
 ```bash
 pip install szl-guardrail-receipt
