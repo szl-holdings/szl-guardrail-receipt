@@ -1,0 +1,62 @@
+name: repo-hygiene
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: repo-hygiene-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hygiene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: Self-test the checker
+        env:
+          REPO_HYGIENE_SCRATCH: ${{ runner.temp }}/repo-hygiene-scratch
+        run: python -I -B -m unittest discover -s scripts -p "test_repo_hygiene_check.py" -v
+      - name: Self-test installed-wheel version contract
+        run: python -I -B -m unittest discover -s scripts -p "test_python_version_contract.py" -v
+      - name: Repository hygiene check (fail-closed)
+        # Skipped only in the template repository itself, whose placeholders are meant to fail.
+        # Repositories created from the template have is_template false, so the check runs there.
+        # The template is checked by the next step instead.
+        if: ${{ !github.event.repository.is_template }}
+        run: python -I -B scripts/repo_hygiene_check.py .
+      - name: Template self-check (template repository only)
+        # As shipped, the template must fail the gate in exactly one way (docs/TEMPLATE.md): exit 1,
+        # with `placeholders` as the only failing guard. Any other result means the skeleton itself is
+        # broken, and every repository created from it would start from that break.
+        if: ${{ github.event.repository.is_template }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/repo-hygiene-template.json"
+          if python -I -B scripts/repo_hygiene_check.py . --json > "$report"; then code=0; else code=$?; fi
+          python -I -B - "$report" "$code" <<'PY'
+          import json, sys
+          code = int(sys.argv[2])
+          try:
+              with open(sys.argv[1], encoding="utf-8") as fh:
+                  guards = json.load(fh)["guards"]
+          except (OSError, ValueError, KeyError) as exc:
+              sys.exit(f"template self-check FAILED: no usable --json report (checker exit {code}): {exc}")
+          for name, result in guards.items():
+              print(f"{result['status']:5} {name}: {result['detail']}")
+          failing = sorted(name for name, result in guards.items() if result["status"] != "PASS")
+          if code != 1 or failing != ["placeholders"]:
+              sys.exit(f"template self-check FAILED: expected exit 1 with only 'placeholders' failing; got exit {code}, failing {failing}")
+          print("template self-check OK: exit 1, and placeholders is the only failing guard")
+          PY
