@@ -35,7 +35,7 @@ dependencies = []
 # Real ECDSA-P256-SHA256 DSSE signatures (cosign-compatible). Without this the
 # package still emits verifiable UNSIGNED-honest receipts.
 sign = ["cryptography>=42"]
-dev = ["pytest>=8", "cryptography>=42"]
+dev = ["pytest>=9.0.3", "cryptography>=42"]
 
 [project.urls]
 Homepage = "https://a-11-oy.com"
